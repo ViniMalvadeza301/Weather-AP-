@@ -1,0 +1,100 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0099ff, #003b73);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 25px; /* espaçamento um pouco maior */
+}
+
+/* HEADER */
+header {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  justify-content: center;
+}
+
+header input {
+  width: 250px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  text-align: center;
+  background: #fff;
+  color: #333;
+  height: 60px;
+}
+
+header button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 10px;
+  background: #fff;
+  color: #003b73;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+  height: 60px;
+}
+
+header button:hover {
+  background: #e0f2ff;
+}
+
+/* MAIN */
+main {
+  text-align: center;
+}
+
+main img {
+  width: 100px;
+  height: 100px;
+}
+
+#clima {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+#nomeCidade {
+  font-size: 1.2rem;
+  color: #d0d0d0;
+}
+
+/* FOOTER */
+footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 12px 20px;
+  border-radius: 12px;
+}
+
+footer section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+footer i {
+  font-size: 1.5rem;
+}
+
+#umidade, #vento {
+  font-size: 1rem;
+}

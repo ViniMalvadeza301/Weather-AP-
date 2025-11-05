@@ -1,4 +1,19 @@
-const myApiKey = "8a1c0cb769a6ecdd5da10929e8fd5ef1";
+window.addEventListener("load", () => {
+    const pegarDados = localStorage.getItem("dados");
+    if (pegarDados) {
+        const dado = JSON.parse(pegarDados);
+        displayInformation(
+            dado.clima,
+            dado.nome,
+            dado.umidade,
+            dado.vento,
+            dado.ceuImg,
+            dado.ceu
+        )
+    }
+})
+
+const myApiKey = "SUA_CHAVE_AQUI";
 
 const inputCity = document.getElementById('inputCidade');
 //console.log(inputCity);
@@ -29,39 +44,47 @@ function checkCity() {
 function buildUrl(city) {
     let url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${myApiKey}&units=metric&lang=pt_br`;
     //console.log(url);
-    callApi(url);
+    callApi(url);  
 }
 
 async function callApi(url) {
     try {
-    const api = await fetch(url);
-    const data = await api.json();
+        const api = await fetch(url);
+        const data = await api.json();
 
-    console.log(data);
-    const clima = `${data.main.temp} C`;
-    console.log(clima)
-    const nome = data.name;
-    console.log(nome);
-    const umidade = `${data.main.humidity}%`;
-    console.log(umidade);
-    const vento = `${data.wind.speed} km/h`;
-    console.log(vento);
-    const ceu = data.weather[0].main;
-    console.log(ceu);
+        console.log(data);
+        const clima = `${data.main.temp} C`;
+        console.log(clima)
+        const nome = data.name;
+        console.log(nome);
+        const umidade = `${data.main.humidity}%`;
+        console.log(umidade);
+        const vento = `${data.wind.speed} km/h`;
+        console.log(vento);
+        const ceuImg = data.weather[0].icon;
+        console.log(ceuImg);
+        const ceu = data.weather[0].main;
+        console.log(ceu);
 
-    displayInformation(clima, nome, umidade, vento, ceu);
+        displayInformation(clima, nome, umidade, vento, ceuImg, ceu);
 
     } catch (err) {
-        console.log(err);
+        console.log("ERRO: " + err);
+        alert("Verifique se a cidade está com o nome correto!");
     }
 
 }
 
-function displayInformation(clima, nome, umidade, vento, ceu) {
+function displayInformation(clima, nome, umidade, vento, ceuImg, ceu) {
+
     const climaValor = document.getElementById("clima").textContent = clima;
     const nomeValor = document.getElementById("nomeCidade").textContent = nome;
     const umidadeValor = document.getElementById("umidade").textContent = umidade;
     const ventoValor = document.getElementById("vento").textContent = vento;
+    const ceuImagem = document.getElementById("ceu");
+    ceuImagem.src = `https://openweathermap.org/img/wn/${ceuImg}@2x.png`;
+    ceuImagem.alt = `${ceu}`;
     
-    // paradas de imagem continuar
+    const arraySalvar = {clima, nome, umidade, vento, ceuImg, ceu};
+    const salvarSet = localStorage.setItem("dados", JSON.stringify(arraySalvar));
 }
